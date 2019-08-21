@@ -29,3 +29,47 @@ User.find('5cac9cba098f6b345100002c').user_roles.to_a
 find particular column records where user_id 
 
 ap User.find('5c8a261fefb3a077a500000d').user_role_ids
+
+
+how to start rails console on server
+cd /var/www/data-management/current
+bundle exec rails c
+
+
+another way::
+cd tata-data-management
+azureuser@delta:/var/www/tata-data-management$ cd current
+azureuser@delta:/var/www/tata-data-management/current$ bundle exec rails c
+
+apladb 'tatacommunications'
+
+ apladb 'tatacommunications'
+/datadrive/tata-data-management/releases/20190812055740/lib/authorization/client_module.rb:300: warning: duplicated key at line 302 ignored: :data_entry_status
+Switched to tatacommunications_resustain_io.
+db: tatacommunications_resustain_io
+nil
+irb(main):002:0> UserRole.find
+nil
+irb(main):003:0> UserRole.find()
+nil
+irb(main):004:0> UserRole.find('5c8a261fefb3a077a500000b')
+#<UserRole:0x0055e6366d6858> {
+           :_id => BSON::ObjectId('5c8a261fefb3a077a500000b'),
+     :client_id => BSON::ObjectId('5c8a261eefb3a077a5000000'),
+    :created_at => 2019-03-14 09:59:59 UTC,
+          :name => "Customer Admin",
+     :role_type => "custom",
+    :updated_at => 2019-03-14 09:59:59 UTC
+}
+irb(main):005:0> AccessRule.create("entity": "analytic_user_permission" , "action":"create" , "user_role_id": "5c8a261fefb3a077a500000b")
+#<AccessRule:0x0055e636502ba8> {
+                      :_id => BSON::ObjectId('5d5cf1efefb3a0fbe2000000'),
+                   :action => "create",
+    :additional_conditions => [],
+                :client_id => BSON::ObjectId('5c8a261eefb3a077a5000000'),
+               :created_at => 2019-08-21 07:25:35 UTC,
+                   :entity => "analytic_user_permission",
+               :updated_at => 2019-08-21 07:25:35 UTC,
+             :user_role_id => BSON::ObjectId('5c8a261fefb3a077a500000b')
+}
+irb(main):006:0> 
