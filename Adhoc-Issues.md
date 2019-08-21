@@ -86,3 +86,38 @@ irb(main):006:0>
 # 2nd : update UserRole "Line Manager" to "Incident Reporter"
 
 `UserRole.where(:name=>"Line Manager").update(:name => "Incident Reporter")`
+
+# 3rd Add new User Role "Regional Spoc"
+
+Regional Spoc
+
+AccessRule
+
+field :entity, type: String
+field :action, type: String
+field :additional_conditions, type: Array, default: []
+
+step 1 : create new role in UserRole
+
+`UserRole.create("role_type": "custom", "name": "Regional Spoc")`
+
+Regional spoc id = 5d5d09a3bc72ac209e000001
+Regional Head id = 5cac9e3e098f6b3d5a000023
+
+user_role = UserRole.where(:name=>"Regional Spoc")
+5cac9e3e098f6b3d5a000023
+
+standard code :
+<pre>
+user_role = UserRole.find_or_create_by(name: 'Regional Spoc', role_type: 'custom')
+user_role_id = user_role.id
+scope = AccessScope.where(:user_role_id=>"5cac9e3e098f6b3d5a000023").to_a
+scope.each do |item|
+    AccessScope.find_or_create_by(
+                                  :entity => item[:entity],
+                                  :method => item[:method],
+                                  :user_role_id => item[:user_role_id],
+                                  :additional_parameters => item[:additional_parameters]
+                                )
+end
+</pre>
