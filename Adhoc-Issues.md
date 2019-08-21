@@ -31,12 +31,11 @@ find particular column records where user_id
 ap User.find('5c8a261fefb3a077a500000d').user_role_ids
 
 
-how to start rails console on server
+### how to start rails console on server
 cd /var/www/data-management/current
 bundle exec rails c
 
-
-another way::
+****Only for tatacommunication--another way::
 cd tata-data-management
 azureuser@delta:/var/www/tata-data-management$ cd current
 azureuser@delta:/var/www/tata-data-management/current$ bundle exec rails c
@@ -73,3 +72,8 @@ irb(main):005:0> AccessRule.create("entity": "analytic_user_permission" , "actio
              :user_role_id => BSON::ObjectId('5c8a261fefb3a077a500000b')
 }
 irb(main):006:0> 
+
+
+# 2nd : update UserRole "Line Manager" to "Incident Reporter"
+
+UserRole.where(:name=>"Line Manager").update(:name => "Incident Reporter")
