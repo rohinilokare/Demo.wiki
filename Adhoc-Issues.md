@@ -89,6 +89,171 @@ irb(main):006:0>
 
 # 3rd Add new User Role "Regional Spoc"
 
+solved by omkar
+<pre>
+user_role = UserRole.find_or_create_by(name: 'Regional Spoc', role_type: 'custom')
+user_role_id = user_role.id
+Scopes = [
+    {
+        entity: "sustainability_indicator",
+        method: "assigned_to_user",
+        user_role_id: user_role_id,
+        additional_parameters: ['assigned_indicator_ids']
+    },
+    {
+      entity: "incident_record",
+      method: "indicator_and_users_related",
+      user_role_id: user_role_id,
+      additional_parameters: ['indicator_id','user_id']
+    },
+    {
+      entity: "indicator",
+      method: "assigned_to_user",
+      user_role_id: user_role_id,
+      additional_parameters: ['assigned_indicator_ids']
+    },
+     {
+      entity: "indicator_record",
+      method: "indicator_and_locations_related",
+      user_role_id: user_role_id,
+      additional_parameters: ['indicator_id','org_node_and_children_ids']
+    }
+]
+
+Scopes.each do |item|
+    AccessScope.find_or_create_by(
+                                  :entity => item[:entity],
+                                  :method => item[:method],
+                                  :user_role_id => item[:user_role_id],
+                                  :additional_parameters => item[:additional_parameters]
+                                )
+end
+
+
+Rules = [
+  {
+    entity: "action_management",
+    action: "index",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "analytic",
+    action: "index",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "indicator_record",
+    action: "index",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "indicator_record",
+    action: "create",
+    user_role_id: user_role_id,
+    condition: ['manual_data_capturing?','current_user_has_data_entry_access?']
+
+  },
+  {
+    entity: "indicator_record",
+    action: "edit",
+    user_role_id: user_role_id,
+    condition: ['manual_data_capturing?','current_user_has_data_entry_access?']
+  },
+  {
+    entity: "indicator_record",
+    action: "update",
+    user_role_id: user_role_id,
+    condition: ['manual_data_capturing?','current_user_has_data_entry_access?']
+
+  },
+  {
+    entity: "indicator_record",
+    action: "show",
+    user_role_id: user_role_id,
+    condition: ['manual_data_capturing?']
+
+  },
+  {
+    entity: "data_entry_status",
+    action: "index",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "data_entry_status",
+    action: "export_excel",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "incident_record",
+    action: "index",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "indicator_record",
+    action: "bulk_update_state",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "indicator_record",
+    action: "bulk_upload",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "report",
+    action: "index",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "report",
+    action: "create",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "report",
+    action: "update",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "report",
+    action: "destroy",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "report",
+    action: "show",
+    user_role_id: user_role_id,
+    condition: []
+  },
+  {
+    entity: "report",
+    action: "indicator_reports",
+    user_role_id: user_role_id,
+    condition: []
+  },
+]
+
+Rules.each do |item|
+  AccessRule.find_or_create_by(
+                                :entity => item[:entity],
+                                :action => item[:action],
+                                :user_role_id => item[:user_role_id],
+                                :additional_conditions => item[:condition]
+                              )
+end
+</pre>
+
 Regional Spoc
 
 AccessRule
