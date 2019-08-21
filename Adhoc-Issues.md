@@ -4,7 +4,7 @@ links : https://www.learneroo.com/modules/137/nodes/767
 
 required gem : https://github.com/varvet/pundit
 
-apladb 'localhost'
+`apladb 'localhost'`
 
 Query:*********
 console > User.create(name: 'don', email: 'don@gmaill.com', password: 'test', password_confirmation: 'test')
@@ -14,8 +14,12 @@ AccessRule.create("additional_conditions": ["create_permission?"] , "entity": "a
 
 AccessRule.create("additional_conditions": ["create_permission?"] , "entity": "analytic_user_permission" , "action":"create" , "user_role_id": "5c8a261fefb3a077a500000b")
 
+<pre>
 AccessRule.create("entity": "analytic_user_permission" , "action":"create" , "user_role_id": "5c8a261fefb3a077a500000b")
+</pre>
 
+
+<pre>
 AccessRule.where(:action=>"create",:entity=>"analytic_user_permission")
 
 AccessRule.where(:action=>"create",:entity=>"analytic_user_permission").count
@@ -29,18 +33,23 @@ User.find('5cac9cba098f6b345100002c').user_roles.to_a
 find particular column records where user_id 
 
 ap User.find('5c8a261fefb3a077a500000d').user_role_ids
-
+</pre>
 
 ### how to start rails console on server
+<pre>
 cd /var/www/data-management/current
 bundle exec rails c
+</pre>
 
 ****Only for tatacommunication--another way::
 cd tata-data-management
 azureuser@delta:/var/www/tata-data-management$ cd current
-azureuser@delta:/var/www/tata-data-management/current$ bundle exec rails c
 
-apladb 'tatacommunications'
+<pre>
+azureuser@delta:/var/www/tata-data-management/current$ bundle exec rails c
+</pre>
+
+`apladb 'tatacommunications'`
 
  apladb 'tatacommunications'
 /datadrive/tata-data-management/releases/20190812055740/lib/authorization/client_module.rb:300: warning: duplicated key at line 302 ignored: :data_entry_status
@@ -76,4 +85,4 @@ irb(main):006:0>
 
 # 2nd : update UserRole "Line Manager" to "Incident Reporter"
 
-UserRole.where(:name=>"Line Manager").update(:name => "Incident Reporter")
+`UserRole.where(:name=>"Line Manager").update(:name => "Incident Reporter")`
