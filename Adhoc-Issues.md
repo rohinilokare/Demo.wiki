@@ -1,6 +1,8 @@
+# 1st :  Not Authorized to do this action
 rails c
 links : https://www.learneroo.com/modules/137/nodes/767
 
+required gem : https://github.com/varvet/pundit
 
 apladb 'localhost'
 
