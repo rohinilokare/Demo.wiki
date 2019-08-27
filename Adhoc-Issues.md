@@ -286,3 +286,113 @@ scope.each do |item|
                                 )
 end
 </pre>
+
+## 4. Remove edit access_rule for ...Regional Head ,Regional Spoc ,PAN india Spoc,PAN India Business...
+
+`irb(main):002:0> apladb 'training-tatacommunications'`
+
+Switched to training-tatacommunications_resustain_io.
+db: training_tatacommunications_resustain_io
+nil
+
+**Regional Head **
+<pre>irb(main):003:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a000023").to_a</pre>
+[
+    [0] #<AccessRule:0x00557d0dd6e540> {
+                          :_id => BSON::ObjectId('5cfa81aa098f6b4d1e000101'),
+                       :action => "edit",
+        :additional_conditions => [
+            [0] "manual_data_capturing?",
+            [1] "current_user_has_data_entry_access?"
+        ],
+                    :client_id => BSON::ObjectId('5c8a261eefb3a077a5000000'),
+                   :created_at => 2019-06-07 15:24:26 UTC,
+                       :entity => "indicator_record",
+                   :updated_at => 2019-06-07 15:24:26 UTC,
+                 :user_role_id => BSON::ObjectId('5cac9e3e098f6b3d5a000023')
+    }
+]
+
+<pre>
+irb(main):004:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a000023").destroy
+1
+irb(main):005:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a000023").to_a
+[]
+</pre>
+
+**Regional Spoc**
+<pre>
+irb(main):006:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5d5d1a74efb3a0484d000000").to_a
+</pre>
+[
+    [0] #<AccessRule:0x00557d10fe4ec0> {
+                          :_id => BSON::ObjectId('5d5d1a83efb3a0484d000012'),
+                       :action => "edit",
+        :additional_conditions => [
+            [0] "manual_data_capturing?",
+            [1] "current_user_has_data_entry_access?"
+        ],
+                    :client_id => BSON::ObjectId('5c8a261eefb3a077a5000000'),
+                   :created_at => 2019-08-21 10:18:43 UTC,
+                       :entity => "indicator_record",
+                   :updated_at => 2019-08-21 10:18:43 UTC,
+                 :user_role_id => BSON::ObjectId('5d5d1a74efb3a0484d000000')
+    }
+]
+
+<pre>
+irb(main):007:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5d5d1a74efb3a0484d000000").destroy
+1
+irb(main):008:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5d5d1a74efb3a0484d000000").to_a
+[]
+
+</pre>
+
+**PAN India Businnes...**
+<pre>
+irb(main):009:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a00001d").to_a
+</pre>
+[
+    [0] #<AccessRule:0x00557d10e7d1b8> {
+                          :_id => BSON::ObjectId('5cfa8198098f6b4d1e0000b9'),
+                       :action => "edit",
+        :additional_conditions => [
+            [0] "manual_data_capturing?",
+            [1] "current_user_has_data_entry_access?"
+        ],
+                    :client_id => BSON::ObjectId('5c8a261eefb3a077a5000000'),
+                   :created_at => 2019-06-07 15:24:08 UTC,
+                       :entity => "indicator_record",
+                   :updated_at => 2019-06-07 15:24:08 UTC,
+                 :user_role_id => BSON::ObjectId('5cac9e3e098f6b3d5a00001d')
+    },
+    [1] #<AccessRule:0x00557d10e7d168> {
+                          :_id => BSON::ObjectId('5d08cd0befb3a0706b00000e'),
+                       :action => "edit",
+        :additional_conditions => [
+            [0] "manual_data_capturing?"
+        ],
+                    :client_id => BSON::ObjectId('5c8a261eefb3a077a5000000'),
+                   :created_at => 2019-06-18 11:37:47 UTC,
+                       :entity => "indicator_record",
+                   :updated_at => 2019-06-18 11:37:47 UTC,
+                 :user_role_id => BSON::ObjectId('5cac9e3e098f6b3d5a00001d')
+    }
+]
+
+<pre>
+irb(main):010:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a00001d").destroy
+2
+irb(main):011:0> AccessRule.where(:entity=>"indicator_record",:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a00001d").to_a
+[]
+</pre>
+
+**PAN India Spoc** 
+<pre>
+irb(main):013:0* AccessRule.where(:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a000025").to_a
+[]
+irb(main):014:0> AccessRule.where(:action=>"edit",:user_role_id=>"5cac9e3e098f6b3d5a000025").count
+0
+irb(main):015:0> 
+</pre>
+
