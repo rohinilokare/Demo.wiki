@@ -1,3 +1,5 @@
+links : http://www.xyzpub.com/en/ruby-on-rails/3.2/queries.html
+
 # 1st :  Not Authorized to do this action
 rails c
 links : https://www.learneroo.com/modules/137/nodes/767
@@ -30,9 +32,11 @@ User.find('5cac9cba098f6b345100002c').user_roles.count
 
 User.find('5cac9cba098f6b345100002c').user_roles.to_a
 
-find particular column records where user_id 
+**find particular column records where user_id **
 
 ap User.find('5c8a261fefb3a077a500000d').user_role_ids
+
+UserRole.where(:name=>"Regional Head").pluck(:_id)
 </pre>
 
 ### how to start rails console on server
