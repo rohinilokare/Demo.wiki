@@ -400,3 +400,36 @@ irb(main):014:0> AccessRule.where(:action=>"edit",:user_role_id=>"5cac9e3e098f6b
 irb(main):015:0> 
 </pre>
 
+
+5 change workflow id
+<pre>
+Electricity Consumption- Electricity Board	
+indicator_id :5c8b420aefb3a01f2f00020c
+workflow id : 
+Indicator.where(:_id=> "5c8b420aefb3a01f2f00020c").update(:workflow_id => "5d5e7547efb3a07fc000009c")
+
+Electricity Consumption- DG Sets
+indicator_id 5c8b5153efb3a0457d0002c3
+Indicator.where(:_id=> "5c8b5153efb3a0457d0002c3").update(:workflow_id => "5d5e7547efb3a07fc000009c")
+
+Electricity Consumption- Renewable Source	
+indicator_id  5c8f2f76efb3a03374000287
+Indicator.where(:_id=> "5c8f2f76efb3a03374000287").update(:workflow_id => "5d5e7547efb3a07fc000009c")
+
+Electricity Consumption- DG Sets for MAN & NL	
+indicator_id	5c9b2606efb3a0b55e000910
+Indicator.where(:_id=> "5c9b2606efb3a0b55e000910").update(:workflow_id => "5d5e7547efb3a07fc000009c")
+
+
+Electricity Consumption- Electricity Board fo	
+indicator_id	5c9b3535efb3a0b55e0017f5
+Indicator.where(:_id=> "5c9b3535efb3a0b55e0017f5").update(:workflow_id => "5d5e7547efb3a07fc000009c")
+
+
+Environment MIS workflow
+workflow_id 5c8b351fefb3a0236000000f
+
+Energy MIS Workflow
+workflow_id 5d5e7547efb3a07fc000009c
+
+</pre>
