@@ -1,6 +1,6 @@
 links : http://www.xyzpub.com/en/ruby-on-rails/3.2/queries.html
 
-# 1st :  Not Authorized to do this action
+##  1st :  Not Authorized to do this action
 rails c
 links : https://www.learneroo.com/modules/137/nodes/767
 
@@ -87,11 +87,11 @@ irb(main):005:0> AccessRule.create("entity": "analytic_user_permission" , "actio
 irb(main):006:0> 
 
 
-# 2nd : update UserRole "Line Manager" to "Incident Reporter"
+##  2nd : update UserRole "Line Manager" to "Incident Reporter"
 
 `UserRole.where(:name=>"Line Manager").update(:name => "Incident Reporter")`
 
-# 3rd Add new User Role "Regional Spoc"
+##  3rd Add new User Role "Regional Spoc"
 
 solved by omkar
 <pre>
@@ -432,4 +432,23 @@ workflow_id 5c8b351fefb3a0236000000f
 Energy MIS Workflow
 workflow_id 5d5e7547efb3a07fc000009c
 
+</pre>
+
+## 6. change key name in indicator attribute
+<pre>
+ids = ["5c8b420aefb3a01f2f00020c","5c8b5153efb3a0457d0002c3","5c8f2f76efb3a03374000287","5c9b2606efb3a0b55e000910","5c9b3535efb3a0b55e0017f5"]
+
+ids.each do |id|
+	IndicatorAttribute.where(:indicator_id=> id,:label=> "TCL Consumption").update(:name => "tcl_consumption")
+end
+
+
+ids = ["5c8b420aefb3a01f2f00020c","5c8b5153efb3a0457d0002c3","5c8f2f76efb3a03374000287","5c9b2606efb3a0b55e000910","5c9b3535efb3a0b55e0017f5"]
+
+ids.each do |id|
+	IndicatorAttribute.where(:indicator_id=> id,:label=> "TCL Amount").update(:name => "tcl_amount")
+end
+
+
+IndicatorAttribute.where(:indicator_id=> "5c8f2f76efb3a03374000287",:label=> "Capacity").update(:name => "capacity")
 </pre>
