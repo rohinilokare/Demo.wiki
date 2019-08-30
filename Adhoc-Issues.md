@@ -1,4 +1,5 @@
 links : http://www.xyzpub.com/en/ruby-on-rails/3.2/queries.html
+<pre>
 rohini@rohini:~/.ssh$ ruby -v
 ruby 2.4.0p0 (2016-12-24 revision 57164) [x86_64-linux]
 rohini@rohini:~/.ssh$ rails -v
@@ -6,7 +7,7 @@ Rails 5.2.3
 rohini@rohini:~/.ssh$ nodejs -v
 v12.9.0
 rohini@rohini:~/.ssh$ 
-
+</pre>
 
 ##  1st :  Not Authorized to do this action
 rails c
