@@ -14,6 +14,11 @@ install yarn
 https://stackoverflow.com/questions/46013544/yarn-install-command-error-no-such-file-or-directory-install?answertab=votes#tab-top
 </pre>
 
+<pre>
+install mongo db
+https://stackoverflow.com/questions/51417708/unable-to-install-mongodb-properly-on-ubuntu-18-04-lts?rq=1
+</pre>
+
 ##  1st :  Not Authorized to do this action
 rails c
 links : https://www.learneroo.com/modules/137/nodes/767
