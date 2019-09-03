@@ -19,6 +19,25 @@ install mongo db
 https://stackoverflow.com/questions/51417708/unable-to-install-mongodb-properly-on-ubuntu-18-04-lts?rq=1
 </pre>
 
+**Find out latest release branch**
+<pre>
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ ./garam
+-bash: ./garam: Permission denied
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ chmod 755 ./garam
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ ./garam
+Running git fetch ...
+remote: Enumerating objects: 13, done.
+remote: Counting objects: 100% (13/13), done.
+remote: Compressing objects: 100% (13/13), done.
+remote: Total 13 (delta 0), reused 1 (delta 0), pack-reused 0
+Unpacking objects: 100% (13/13), done.
+From github.com:Treeni/treeni-data-management
+   c50d4d567..f4965bcf6  tcl/stage  -> origin/tcl/stage
+
+Latest release: 3.5.1
+
+</pre>
+
 ##  1st :  Not Authorized to do this action
 rails c
 links : https://www.learneroo.com/modules/137/nodes/767
