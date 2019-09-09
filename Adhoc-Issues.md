@@ -490,3 +490,52 @@ end
 
 IndicatorAttribute.where(:indicator_id=> "5c8f2f76efb3a03374000287",:label=> "Capacity").update(:name => "capacity")
 </pre>
+
+<pre>
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git branch
+  enhancement/audit
+* feture/auto-multiselect
+  master
+  release/3.5.1
+  tcl/prod
+  tcl/stage
+  tcl/uat-audit-23
+  tcl/uat-audit-28
+  tcl/uat-enhancements
+  test
+
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git checkout -b enhancment/audit/assign_action
+Switched to a new branch 'enhancment/audit/assign_action'
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git stash apply
+On branch enhancment/audit/assign_action
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   app/assets/javascripts/angular-app/common/directives/audit_user_accesses_directive.js
+	modified:   app/assets/javascripts/angular-app/common/templates/audit_user_accesses.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git push origin enhancment/audit/assign_action 
+Total 0 (delta 0), reused 0 (delta 0)
+remote: 
+remote: Create a pull request for 'enhancment/audit/assign_action' on GitHub by visiting:
+remote:      https://github.com/Treeni/treeni-data-management/pull/new/enhancment/audit/assign_action
+remote: 
+To github.com:Treeni/treeni-data-management.git
+ * [new branch]          enhancment/audit/assign_action -> enhancment/audit/assign_action
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git add .
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git commit -m "Enhancment :: Audit :: Select Audit Team"
+[enhancment/audit/assign_action d3c87633a] Enhancment :: Audit :: Select Audit Team
+ 2 files changed, 24 insertions(+), 4 deletions(-)
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ git push origin enhancment/audit/assign_action 
+Counting objects: 11, done.
+Delta compression using up to 4 threads.
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (11/11), 1.11 KiB | 1.11 MiB/s, done.
+Total 11 (delta 10), reused 0 (delta 0)
+remote: Resolving deltas: 100% (10/10), completed with 10 local objects.
+To github.com:Treeni/treeni-data-management.git
+   d37c12744..d3c87633a  enhancment/audit/assign_action -> enhancment/audit/assign_action
+rohini@rohini-Inspiron-15-3567:~/OfficeProject/treeni-data-management$ 
+</pre>
