@@ -5,3 +5,13 @@ When you call extend ActiveSupport::Concern it will look for a ClassMethods inne
 included do some_function end
 
 The included method will be run within the context of the included class. If you have a module that requires functions in another module, ActiveSupport::Concern will take care of the dependencies for you.
+
+**accepts_nested_attributes_for :author, :pages**
+
+https://api.rubyonrails.org/classes/ActiveRecord/NestedAttributes/ClassMethods.html
+
+Nested attributes allow you to save attributes on associated records through the parent. By default nested attribute updating is turned off and you can enable it using the #accepts_nested_attributes_for class method. When you enable nested attributes an attribute writer is defined on the model.
+
+The attribute writer is named after the association, which means that in the following example, two new methods are added to your model:
+
+author_attributes=(attributes) and pages_attributes=(attributes).
