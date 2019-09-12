@@ -77,6 +77,7 @@ ap User.find('5c8a261fefb3a077a500000d').user_role_ids
 UserRole.where(:name=>"Regional Head").pluck(:_id)
 </pre>
 
+Indicator.where(:_id => "5cfa0bc7098f6b2c9b000a74").first.workflow
 ### how to start rails console on server
 <pre>
 cd /var/www/data-management/current
