@@ -10,6 +10,11 @@ rohini@rohini:~/.ssh$
 </pre>
 
 <pre>
+install ruby
+ rvm install 2.3.0 --autolibs=disable
+</pre>
+
+<pre>
 install yarn 
 https://stackoverflow.com/questions/46013544/yarn-install-command-error-no-such-file-or-directory-install?answertab=votes#tab-top
 </pre>
