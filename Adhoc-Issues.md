@@ -12,6 +12,10 @@ rohini@rohini:~/.ssh$
 <pre>
 install ruby
  rvm install 2.3.0 --autolibs=disable
+
+Ruby and “You must recompile Ruby with OpenSSL support or change the sources in your Gemfile”
+
+https://stackoverflow.com/questions/15212104/ruby-and-you-must-recompile-ruby-with-openssl-support-or-change-the-sources-in
 </pre>
 
 <pre>
