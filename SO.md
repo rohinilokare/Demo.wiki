@@ -140,7 +140,7 @@ class App extends React.Component {
   render(){
     return(
       <div>
-      <h3>Select your pizza size </h3>
+      <p>Select your pizza size </p>
       <RadioButton options= {this.state.options} />
       </div>);
   }
