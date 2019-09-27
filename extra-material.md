@@ -1,3 +1,8 @@
+Mouse Active
+ sudo rmmod i2c_hid
+
+  sudo modprobe i2c_hid
+
 **extend ::ActiveSupport::Concern**
 
 When you call extend ActiveSupport::Concern it will look for a ClassMethods inner-module and will extend your 'host' class with that. Then it will provide you with an "included" method which you can pass a block to:
