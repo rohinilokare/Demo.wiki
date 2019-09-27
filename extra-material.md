@@ -1,4 +1,9 @@
-Mouse Active
+**Mouse Active**
+link : https://help.ubuntu.com/community/SynapticsTouchpad
+sudo apt install gconf2
+
+gconftool-2 --set --type boolean /desktop/gnome/peripherals/touchpad/touchpad_enabled true
+
  sudo rmmod i2c_hid
 
   sudo modprobe i2c_hid
