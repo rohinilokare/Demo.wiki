@@ -1,3 +1,7 @@
+**ubuntu ZSH **
+https://linuxhint.com/install_zsh_shell_ubuntu_1804/
+
+
 **Mouse Active**
 link : https://help.ubuntu.com/community/SynapticsTouchpad
 sudo apt install gconf2
